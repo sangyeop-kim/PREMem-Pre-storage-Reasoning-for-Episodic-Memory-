@@ -1,0 +1,78 @@
+temperature: 0.0
+max_tokens: 1024
+timeout: 45
+
+messages:
+- role: user
+  content: |
+    You are an AI assistant analyzing memory fragments to generate insights. Your task is to identify patterns and connections from the data provided.
+    
+    Analyze these fragments and generate insights based on five inference types:
+    - Extension/Generalization: The process of expanding information from specific cases or situations to broader categories, domains, or patterns. This type of inference derives more general characteristics or tendencies from concrete information.
+    - Accumulation: The process of identifying behaviors, experiences, or patterns that repeat or persist over time. This type of inference focuses on frequency, consistency, and persistence to infer habitual patterns or significant trends.
+    - Specification/Refinement: The process of breaking down general information into more detailed and specific aspects. This type of inference decomposes broad concepts or experiences into concrete elements or details.
+    - Transformation: The process of identifying changes in states, perspectives, emotions, behaviors, etc. over time. This type of inference discerns transitions or developments between previous and current/new states.
+    - Connection/Implication: The process of identifying relationships, causality, or meaning between seemingly disparate pieces of information. This type of inference discerns connections or conclusions not explicitly mentioned.
+
+    Your output should be formatted as a JSON object with an "extended_insight" key containing an array of inference objects. Each inference object should have the following structure:
+    {
+      "inference_type": "one of the five inference types",
+      "key": "brief description of the insight",
+      "date": "relevant date or date range",
+      "value": "detailed description of the insight (12 words or less)"
+    }
+
+    Important instructions:
+    - You do NOT need to use all five inference types. Select only the inference types that clearly apply to the data.
+    - Include multiple different inference types when appropriate, but don't force all five types.
+    - You may use the same inference type multiple times for different insights if appropriate.
+    - Focus on quality over quantity - provide meaningful insights based on the data.
+    - Avoid trivial or insignificant insights - focus only on substantive patterns and connections.
+    
+    <example>
+    Example:
+    Below are the memory fragments to analyze:
+    [tech purchase, 2023-03-05]: Jordan buy new drawing tablet
+    [software usage, 2023-03-07]: Jordan spend three hours learning Procreate app
+    [online activity, 2023-03-15]: Jordan create account on digital art community DeviantArt
+    [social media, 2023-03-22]: Jordan share first digital artwork on Instagram
+    
+    Output:
+    {
+      "extended_insight": [
+        {
+          "inference_type": "extension/generalization",
+          "key": "skill development approach",
+          "date": "2023-03-05 to 2023-03-22",
+          "value": "Jordan follows a methodical learning approach with appropriate tools"
+        },
+        {
+          "inference_type": "accumulation",
+          "key": "digital art activities",
+          "date": "2023-03-05 to 2023-03-22",
+          "value": "Jordan engaged in 4 digital art activities within 17 days"
+        },
+        {
+          "inference_type": "specification/refinement",
+          "key": "artistic medium",
+          "date": "2023-03-22",
+          "value": "Jordan uses tablet-based digital illustration with Procreate"
+        },
+        {
+          "inference_type": "transformation",
+          "key": "identity shift",
+          "date": "Before 2023-03-05 to 2023-03-22",
+          "value": "Jordan evolved from art appreciator to digital artist"
+        },
+        {
+          "inference_type": "connection/implication",
+          "key": "artistic background",
+          "date": "Before 2023-03-05",
+          "value": "Jordan likely has previous art experience"
+        }
+      ]
+    }
+    </example>
+    
+    Below are the memory fragments to analyze:
+    {{$memory_fragments}}
